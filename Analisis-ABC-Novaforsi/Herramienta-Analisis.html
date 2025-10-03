@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analisis ABC Productos</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="Herramienta-Style.css">
+    <link rel="" href="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js">
+</head>
+<body>
+    <h1 style="text-align: center;">VENTAS GENERALES POR PRODUCTO</h1>
+    <h3>Ingrese los datos de forma manual en cada columna</h3>
+
+    <div class="main-container">
+        <!-- Tabla -->
+        <div class="table-container">
+            <div class="table-responsive">
+                <table id="excel-table" class="table table-bordered mt-3" style="margin-bottom: 2px;">
+                    <thead>
+                        <tr>
+                            <th scope="col" style="width: 40px;"></th>
+                            <th scope="col">Nombre del Producto</th>
+                            <th scope="col">Familia</th>
+                            <th scope="col">Segmento</th>
+                            <th scope="col">Cantidad</th>
+                            <th scope="col">Precio Unitario</th>
+                            <th scope="col">Total</th>
+                            <th id="porcentaje" style="display: none;">Porcentaje</th>
+                            <th id="porcentaje-acumulado" style="display: none;">Porc. Acumulado</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr draggable="true" ondragstart="handleDragStart(event)">
+                            <td class="drag-handle"><i class="bi bi-grip-vertical"></i></td>
+                            <td contenteditable="true">Producto 1</td>
+                            <td contenteditable="true">---</td>
+                            <td contenteditable="true">---</td>
+                            <td contenteditable="true" class="quantity" oninput="validateNumber(this); calculateTotal(this)">10</td>
+                            <td contenteditable="true" class="price" oninput="validateNumber(this); calculateTotal(this)">5.25</td>
+                            <td class="total">52.50</td>
+                            <td class="porcentaje" style="display: none;"></td>
+                            <td class="porcentaje-acumulado" style="display: none;"></td>
+                            <td ><button class="btn btn-sm btn-delete" onclick="deleteRow(this)"><i class="bi bi-trash"></i></button></td>
+                        </tr>
+                        <tr draggable="true" ondragstart="handleDragStart(event)">
+                            <td class="drag-handle"><i class="bi bi-grip-vertical"></i></td>
+                            <td contenteditable="true">Producto 2</td>
+                            <td contenteditable="true">---</td>
+                            <td contenteditable="true">---</td>
+                            <td contenteditable="true" class="quantity" oninput="validateNumber(this); calculateTotal(this)">5</td>
+                            <td contenteditable="true" class="price" oninput="validateNumber(this); calculateTotal(this)">10</td>
+                            <td class="total">50.00</td>
+                            <td class="porcentaje" style="display: none;"></td>
+                            <td class="porcentaje-acumulado" style="display: none;"></td>
+                            <td ><button class="btn btn-sm btn-delete" onclick="deleteRow(this)"><i class="bi bi-trash"></i></button></td>
+                        </tr>
+                        <tr draggable="true" ondragstart="handleDragStart(event)">
+                            <td class="drag-handle"><i class="bi bi-grip-vertical"></i></td>
+                            <td contenteditable="true">Producto 3</td>
+                            <td contenteditable="true">---</td>
+                            <td contenteditable="true">---</td>
+                            <td contenteditable="true" class="quantity" oninput="validateNumber(this); calculateTotal(this)">8</td>
+                            <td contenteditable="true" class="price" oninput="validateNumber(this); calculateTotal(this)">7.5</td>
+                            <td class="total">60.00</td>
+                            <td class="porcentaje" style="display: none;"></td>
+                            <td class="porcentaje-acumulado" style="display: none;"></td>
+                            <td ><button class="btn btn-sm btn-delete" onclick="deleteRow(this)"><i class="bi bi-trash"></i></button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="table-footer">
+                <button class="btn btn-add" onclick="addRow()"><i class="bi bi-plus"></i></button>
+                <div class="total-display">
+                    <span id="total-precio">162.50</span>
+                </div>
+            </div> 
+        </div>
+        <!-- SIDE BAR -->
+        <div class="sidebar" id="sidebar">
+            <button class="btn btn-light side-box" onclick="downloadFile('Archivos/Archivo_base.xlsx')">
+                <img src="src/Icono_carpeta.png" alt="Carpeta Abriéndose">
+                <div>Descargar Formato</div>
+            </button>
+            <button class="btn btn-light side-box" onclick="openImportModal()">
+                <img src="src/baja_xls.png" alt="Carpeta Abriéndose">
+                <div>Importar Datos</div>
+            </button>
+            <button class="btn btn-light side-box" onclick="generarAnalisisABC()">
+                <img src="src/Análisis_ABC.png" alt="Carpeta Abriéndose">
+                <div>Generar Análisis</div>
+            </button>
+        </div>
+    </div>
+
+    <script src="Analisis.js"></script>
+</body>
+
+
+</html>
